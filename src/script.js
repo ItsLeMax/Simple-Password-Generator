@@ -61,7 +61,11 @@ for (let generation = 0; generation < 8; generation++) {
 
     for (let passwordLength = 0; passwordLength < intendedLength; passwordLength++) {
 
+        // Random character from the char pool of the config
+
         let char = validCharacters.charAt(Math.floor(Math.random() * validCharacters.length));
+
+        // 50% Chance of making the letter uppercase
 
         if (char.match(/[a-z]/i) && Math.random() >= .5)
             char = char.toUpperCase();
