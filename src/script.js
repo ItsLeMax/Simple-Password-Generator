@@ -1,14 +1,15 @@
-const validCharacters = require("../run/config.json").characters;
+const validCharacters = require("./config.json").characters;
 const intendedLength = process.argv[2] || 32;
 
-const LENGTH = {
-    maximum: 237,
-    minimum: 4
-};
-
-const COLORS = {
-    error: "\x1b[31m",
-    reset: "\x1b[0m"
+const OPTIONS = {
+    length: {
+        maximum: 237,
+        minimum: 4
+    },
+    colors: {
+        error: "\x1b[31m",
+        reset: "\x1b[0m"
+    }
 };
 
 // Error checks
@@ -16,35 +17,35 @@ const COLORS = {
 if (isNaN(intendedLength)) {
 
     console.error(
-        COLORS.error +
+        OPTIONS.colors.error +
         "Only Numbers are allowed!" + "\n" +
         "Nur Nummern sind erlaubt!" +
-        COLORS.reset
+        OPTIONS.colors.reset
     );
 
     return;
 
 }
 
-if (intendedLength > LENGTH.maximum) {
+if (intendedLength > OPTIONS.length.maximum) {
 
     console.error(
-        COLORS.error +
-        `Better choose ${LENGTH.maximum} characters or less!` + "\n" +
-        `Wähle besser ${LENGTH.maximum} oder weniger Zeichen!` +
-        COLORS.reset
+        OPTIONS.colors.error +
+        `Better choose ${OPTIONS.length.maximum} characters or less!` + "\n" +
+        `Wähle besser ${OPTIONS.length.maximum} oder weniger Zeichen!` +
+        OPTIONS.colors.reset
     );
 
     return;
 }
 
-if (intendedLength < LENGTH.minimum) {
+if (intendedLength < OPTIONS.length.minimum) {
 
     console.error(
-        COLORS.error +
-        `Better choose ${LENGTH.minimum} characters or more! Less would defeat the purpose of this script: to generate a powerful password.` + "\n" +
-        `Wähle besser ${LENGTH.minimum} oder mehr Zeichen! Weniger würden den Sinn des Skripts zerstören: Ein starkes Passwort zu generieren.` +
-        COLORS.reset
+        OPTIONS.colors.error +
+        `Better choose ${OPTIONS.length.minimum} characters or more! Less would defeat the purpose of this script: to generate a powerful password.` + "\n" +
+        `Wähle besser ${OPTIONS.length.minimum} oder mehr Zeichen! Weniger würden den Sinn des Skripts zerstören: Ein starkes Passwort zu generieren.` +
+        OPTIONS.colors.reset
     );
 
     return;
@@ -75,6 +76,6 @@ for (let generation = 0; generation < 8; generation++) {
 
     }
 
-    console.log("\x1b[32m" + password + COLORS.reset + "\n" + outputSpacer + "\n");
+    console.log("\x1b[32m" + password + OPTIONS.colors.reset + "\n" + outputSpacer + "\n");
 
 }
