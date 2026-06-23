@@ -54,7 +54,7 @@ for (let generation = 0; generation < 8; generation++) {
 
     const log = new Log(password);
 
-    log.appendToNewLine(outputSpacer + "\n");
+    log.createNewLine(outputSpacer + "\n");
     log.sendAsSuccess();
 
 }

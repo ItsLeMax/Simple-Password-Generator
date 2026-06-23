@@ -20,8 +20,8 @@ module.exports.Log = class {
      * @param { String } content Content or text to add
      * @since 1.1.1
      */
-    appendToNewLine(content) {
-        this.#message += "\n" + content;
+    createNewLine(content) {
+        this.#message += STATIC.colors.reset + "\n" + content;
     }
 
     /**
