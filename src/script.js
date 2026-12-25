@@ -1,7 +1,7 @@
-const validCharacters = require("./config/config.json").characters;
+const validCharacters = require("./config.json").characters;
 const intendedLength = process.argv[2] || 32;
-const { STATIC } = require("./config/static.js");
-const { Log } = require("./util/logger.js");
+const { STATIC } = require("./static.js");
+const { Log } = require("./logger.js");
 
 // Error checks
 
