@@ -1,31 +1,18 @@
 const validCharacters = require("./config.json").characters;
-const intendedLength = process.argv[2] || 32;
-const { STATIC } = require("./static.js");
 const { Log } = require("./logger.js");
+
+const DEFAULT_LENGTH = process.argv[2] || 32;
 
 // Error checks
 
-if (isNaN(intendedLength)) {
+if (isNaN(DEFAULT_LENGTH)) {
     new Log("Only Numbers are allowed! | Nur Nummern sind erlaubt!").sendAsError();
     return;
 }
 
-if (intendedLength > STATIC.length.maximum) {
-    new Log(`Better choose ${STATIC.length.maximum} characters or less! | Wähle besser ${STATIC.length.maximum} oder weniger Zeichen!`).sendAsError();
+if (DEFAULT_LENGTH < 1) {
+    new Log("You must choose a positive number! | Du musst eine positive Zahl wählen!").sendAsError();
     return;
-}
-
-if (intendedLength < STATIC.length.minimum) {
-
-    const notEnoughCharacters = `
-        Better choose ${STATIC.length.minimum} characters or more! Less would defeat the purpose of this script:
-        to generate a powerful password. | Wähle besser ${STATIC.length.minimum} oder mehr Zeichen!
-        Weniger würden den Sinn des Skripts zerstören: Ein starkes Passwort zu generieren.
-    `;
-
-    new Log(notEnoughCharacters).sendAsError();
-    return;
-
 }
 
 // Generate password
@@ -36,7 +23,7 @@ for (let generation = 0; generation < 8; generation++) {
 
     let password = "", outputSpacer = "";
 
-    for (let passwordLength = 0; passwordLength < intendedLength; passwordLength++) {
+    for (let passwordLength = 0; passwordLength < DEFAULT_LENGTH; passwordLength++) {
 
         // Random character from the char pool of the config
 
