@@ -13,8 +13,8 @@ Generates a powerful password with a lightweight script
 
 ## Setup
 
-1. Download the source code by clicking on `<> Code` & `Download ZIP` and extract its content.
-![download](https://github.com/ItsLeMax/Simple-Password-Generator/assets/80857459/3ca81cf2-d988-43ec-98d3-1f9de159dda7)
+1. Download the source code [here](https://github.com/ItsLeMax/Simple-Password-Generator/releases/latest) inside the `Assets` dropdown by clicking on `Source code (zip)` (or else as preferred) and extract its content.\
+<img width="259" height="112" alt="download" src="https://github.com/user-attachments/assets/658a8556-c37d-40b7-aedb-5d1e0f8ec60a" /><br>
 2. (Optional) Open the `config.json` inside `/run/` and choose valid characters for the password.
 ![1 0 0-config](https://github.com/user-attachments/assets/34e3370a-c8a8-4e70-8ce8-c1da286f0200)
 
