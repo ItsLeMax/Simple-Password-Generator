@@ -1,19 +1,21 @@
 const validCharacters = require("./config.json").characters;
-const { Log } = require("./logger.js");
+const { log, ANSI_COLOR } = require("./log.js");
 
 const DEFAULT_LENGTH = process.argv[2] || 32;
 
 // Error checks
 
 if (isNaN(DEFAULT_LENGTH)) {
-    new Log("Only Numbers are allowed! | Nur Nummern sind erlaubt!").sendAsError();
+    log(ANSI_COLOR.ERROR, "Only Numbers are allowed! | Nur Nummern sind erlaubt!");
     return;
 }
 
 if (DEFAULT_LENGTH < 1) {
-    new Log("You must choose a positive number! | Du musst eine positive Zahl wählen!").sendAsError();
+    log(ANSI_COLOR.ERROR, "You must choose a positive number! | Du musst eine positive Zahl wählen!");
     return;
 }
+
+log(ANSI_COLOR.SUCCESS, "Input valid, generating passwords... | Eingabe valide, generiere Passwörter...");
 
 // Generate password
 
@@ -39,9 +41,6 @@ for (let generation = 0; generation < 8; generation++) {
 
     }
 
-    const log = new Log(password);
-
-    log.createNewLine(outputSpacer + "\n");
-    log.sendAsSuccess();
+    console.log(password + "\n" + outputSpacer + "\n");
 
 }
