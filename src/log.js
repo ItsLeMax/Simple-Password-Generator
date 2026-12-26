@@ -1,34 +1,23 @@
-/**
- * @description Lists Keys with ANSI Escape Codes
- * @author ItsLeMax
- * @readonly
- * @enum { Array<Number> }
- * @since 1.1.1
- */
-export const ANSI_COLOR = {
-    /** Green/White */
-    SUCCESS: [42, 97],
-    /** Red/White  */
-    ERROR: [41, 97]
-}
+module.exports = {
 
-/**
- * @description Sends a special log to the console
- * @author ItsLeMax
- * @param { ANSI_COLOR } ansi ANSI color codes for back- and foreground
- * @param { String } message message to show inside the log
- * @since 1.1.1
- */
-export function log(ansi, message) {
+    /**
+     * @description Writes an error message into the console
+     * @author ItsLeMax
+     * @param { String } message message for the error
+     * @since 1.1.2
+     */
+    error(message) {
+        console.log("\x1b[41m" + "[ERROR]" + "\x1b[0m" + " " + message);
+    },
 
-    let prefix;
+    /**
+     * @description Writes a success message into the console
+     * @author ItsLeMax
+     * @param { String } message message of success
+     * @since 1.1.2
+     */
+    success(message) {
+        console.log("\x1b[42m" + "[SUCCESS]" + "\x1b[0m" + " " + message);
+    }
 
-    if (ansi == ANSI_COLOR.SUCCESS)
-        prefix = "SUCCESS";
-
-    if (ansi == ANSI_COLOR.ERROR)
-        prefix = "ERROR";
-
-    console.log(`\x1b[${ansi[0]}m` + `\x1b[${ansi[1]}m` + `[${prefix}]` + "\x1b[0m" + " " + message);
-
-}
+};
